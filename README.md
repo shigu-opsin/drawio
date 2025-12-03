@@ -11,3 +11,6 @@ draw.ioのお試しプロジェクト
 
 ### aws_image.drawio
 ![aws_image](aws_image.drawio)
+
+### test.puml
+![diagram](https://kroki.io/plantuml/svg/test.puml)

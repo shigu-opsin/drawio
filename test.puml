@@ -1,0 +1,98 @@
+@startuml お知らせ登録
+header **ZWEI** 業務フロー
+title お知らせ登録
+hide empty description
+
+|スタッフ|
+start
+!pragma useVerticalIf on
+if (お知らせする会員) then (全会員)
+
+  group お知らせ作成
+    :お知らせを作成する
+    [[https://ops-in.backlog.com/view/ZWEI-50 ZWEI-50]] お知らせ登録編集;
+    note
+      文面と掲載期間の他に、以下を設定
+      ・重要flgつけるか
+      ・表示先を以下から選択
+      　[ログイン前のみ]
+      　[ログイン後のみ]
+      　[両方表示]
+    endnote
+  endgroup
+
+else (特定の会員のみ)
+  if (会員指定方法) then (検索から)
+    :対象会員を画面から検索し、
+    「一括でお知らせを作成する」ボタン押下
+    [[https://ops-in.backlog.com/view/ZWEI-13 ZWEI-13]] 会員管理(検索結果);
+
+    group お知らせ作成
+      :上記参照
+      「お知らせ作成」;
+    end group
+
+  else (CSV取込)
+    :対象会員をCSV取込
+    [[https://ops-in.backlog.com/view/ZWEI-50 ZWEI-50]] お知らせ登録編集;
+
+    group お知らせ作成
+      :上記参照
+      「お知らせ作成」;
+    end group
+  endif 
+endif
+
+|会員|
+if (ログイン前のお知らせ) then (あり)
+  :ログイン画面にお知らせ表示 
+  [[https://ops-in.backlog.com/view/ZWEI-150 ZWEI-150]] 会員ログイン画面;
+  note
+    <表示条件をすべて満たすお知らせ>
+    ・表示日時が掲載期間以内
+    ・ステータスが[公開]
+    ・表示先が[ログイン前のみ]or[両方表示]
+    ・対象会員が[全会員]
+  endnote
+endif
+
+if (ログイン後のお知らせ) then (あり)  
+  :ログイン直後にお知らせモーダル表示 
+  [[https://ops-in.backlog.com/view/ZWEI-150 ZWEI-150]] 会員ログイン画面;
+  note 
+    <表示条件をすべて満たすお知らせ>
+    ・表示日時が掲載期間以内
+    ・ステータスが[公開]
+    ・重要flgあり
+    ・表示先が[ログイン後のみ]or[両方表示]
+    ・対象会員が[ログイン会員本人]
+    ・未読のお知らせ
+  endnote
+endif
+
+if (マイページのお知らせ) then (あり)  
+  :マイページにお知らせ表示 
+  [[https://ops-in.backlog.com/view/ZWEI-179 ZWEI-179]] マイページTOP;
+  note 
+    <表示条件をすべて満たすお知らせ>
+    ・表示日時が掲載期間以内
+    ・ステータスが[公開]
+    ・表示先が[ログイン後のみ]or[両方表示]
+    ・対象会員が[全会員]or[ログイン会員本人]
+  endnote
+endif
+
+if (お知らせ一覧のお知らせ) then (あり)  
+  :お知らせ一覧にお知らせ表示 
+  [[https://ops-in.backlog.com/view/ZWEI-179 ZWEI-179]] マイページTOP;
+  note 
+    <表示条件をすべて満たすお知らせ>
+    ・表示日時が掲載期間以内
+    ・ステータスが[公開]
+    ・表示先が[ログイン後のみ]or[両方表示]
+    ・対象会員が[全会員]or[ログイン会員本人]
+  endnote
+endif
+
+end
+@enduml
